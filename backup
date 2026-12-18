@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+test -f data/world/level.dat || { echo "No se encontró el mundo."; exit 1; }
+umask 077
+mkdir -p backups
+file="backups/minecraft-$(date +%Y%m%d-%H%M%S).tar.gz"
+running=$(docker compose ps --status running -q minecraft)
+if [ -n "$running" ]; then
+    docker compose exec -T minecraft rcon-cli save-off
+    trap 'docker compose exec -T minecraft rcon-cli save-on' EXIT
+    trap 'exit 1' INT TERM HUP
+    docker compose exec -T minecraft rcon-cli save-all flush
+fi
+tar -czf "$file.part" --exclude=data/logs --exclude=data/cache --exclude=data/libraries --exclude=data/versions --exclude='data/paper-*.jar' data
+tar -tzf "$file.part" >/dev/null
+mv "$file.part" "$file"
+echo "$file"

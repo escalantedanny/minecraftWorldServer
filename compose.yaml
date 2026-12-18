@@ -1,0 +1,26 @@
+services:
+  minecraft:
+    image: itzg/minecraft-server:java25
+    restart: unless-stopped
+    stop_grace_period: 2m
+    ports:
+      - "25565:25565/tcp"
+      - "19132:19132/udp"
+      - "19132:19132/tcp"
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "26.3"
+      MEMORY: 3G
+      SEED: "20261218"
+      MODE: survival
+      DIFFICULTY: normal
+      ONLINE_MODE: "TRUE"
+      ENFORCE_SECURE_PROFILE: "FALSE"
+      MOTD: "Minecraft World | Java + Bedrock"
+      PLUGINS: |
+        https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+      MODRINTH_PROJECTS: viaversion
+    volumes:
+      - ./data:/data

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+archive=${1:?Indica un respaldo local de confianza}
+case "$archive" in /*) ;; *) archive="$PWD/$archive";; esac
+cd "$(dirname "$0")"
+if [ -e data ] || [ -L data ]; then echo "Ya existe data/. Usa un clon nuevo."; exit 1; fi
+umask 077
+stage=$(mktemp -d .restore.XXXXXXXX)
+tar -xzf "$archive" -C "$stage" data
+test -f "$stage/data/world/level.dat"
+mv "$stage/data" data
+rmdir "$stage"
+echo "Mundo restaurado."

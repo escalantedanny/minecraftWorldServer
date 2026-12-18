@@ -1,0 +1,7 @@
+data/
+*.log
+README.local.md
+backups/
+.env*
+.DS_Store
+.restore.*/

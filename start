@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+if ! docker info >/dev/null 2>&1; then
+    echo "Iniciando Docker Desktop..."
+    docker desktop start --timeout 180
+fi
+docker compose up -d --wait --wait-timeout 240 minecraft
+echo "Servidor de Minecraft activo."
